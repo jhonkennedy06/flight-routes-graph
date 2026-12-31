@@ -12,7 +12,7 @@ public class ArquivoLer {
 
     public void LerAeroporto(ArrayList<Aeroporto> infAeroporto, Grafo grafoRotas, ArrayList<Voo> infVoos, GrafoVoo grafoVoo) throws Exception {
 
-        FileInputStream entradaArquivo = new FileInputStream(new File("/home/jhon/IdeaProjects/Trabalho_Aeroporto/src/Voos_Original.txt"));
+        FileInputStream entradaArquivo = new FileInputStream(new File("Voos_Original.txt"));
         int contAero = 0, contVoo = 0;
         int op = 1;
 
@@ -66,10 +66,10 @@ public class ArquivoLer {
                     coordY2 = infAeroporto.get(v2).getyCoordenada();
 
                     //calcula a distancia dos voos
-                    double termo1 = Math.pow((coordY1 - coordX1), 2);
-                    double termo2 = Math.pow((coordY2 - coordX2), 2);
+                    double termo1 = Math.pow((coordX2 - coordX1), 2);
+                    double termo2 = Math.pow((coordY2 - coordY1), 2);
 
-                    double peso = Math.sqrt(termo1 + termo2);//joga na formuila de pitagora
+                    double peso = Math.sqrt(termo1 + termo2) * 10; // Pitagoras; coordenadas em dezenas de km
 
                     grafoRotas.insereAresta(v1, v2, peso); // @{\it Duas chamadas porque}@
                     grafoRotas.insereAresta(v2, v1, peso); // @{\it Duas chamadas porque}@
